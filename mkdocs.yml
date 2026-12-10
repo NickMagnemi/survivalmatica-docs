@@ -1,0 +1,62 @@
+site_name: Survivalmatica
+site_description: Build schematics in survival with a crane. The wiki for the Survivalmatica Paper plugin.
+repo_name: survivalmatica-docs
+edit_uri: ""
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: brown
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - scheme: slate
+      primary: brown
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.snippets:
+      base_path: [includes]
+      check_paths: true
+
+nav:
+  - Home: index.md
+  - Players:
+      - Getting started: players/getting-started.md
+      - Crafting: players/crafting.md
+      - Saving schematics: players/saving.md
+      - The drafting table: players/drafting-table.md
+      - The crane: players/crane.md
+      - The build area: players/build-area.md
+      - Crane upgrades: players/upgrades.md
+      - Signs and banners: players/signs-and-banners.md
+  - Server owners:
+      - Installing: admins/installing.md
+      - Commands: admins/commands.md
+      - Permissions: admins/permissions.md
+      - Rank limits: admins/rank-limits.md
+      - Testing a rank: admins/testing-a-rank.md
+      - Finding and removing builds: admins/builds.md
+      - Schematic library: admins/library.md
+      - Protection plugins: admins/compatibility.md
+      - Configuration: admins/configuration.md
+      - Upgrading from Blueprint Printer: admins/upgrading.md

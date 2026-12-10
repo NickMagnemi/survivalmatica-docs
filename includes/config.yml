@@ -1,0 +1,482 @@
+# Survivalmatica configuration. All limits are enforced on the server; the client is never trusted.
+
+limits:
+  # Largest width, height or length of a schematic.
+  max-dimension: 128
+  # Largest number of block positions (width * height * length).
+  max-volume: 2097152
+  # Largest number of distinct block states in one schematic.
+  max-palette-size: 1024
+  # Largest compressed upload accepted, in bytes.
+  max-upload-bytes: 4194304
+  # Largest size a schematic may inflate to while decoding, in bytes (zip-bomb protection).
+  max-decompressed-bytes: 33554432
+  # Seconds an upload may take before it is abandoned.
+  upload-timeout-seconds: 60
+  # Upload messages a player may send per second.
+  max-messages-per-second: 40
+
+printing:
+  # How fast survival cranes build is set per rank: ticks-per-block under tiers below.
+  # Instant printing (creative instant and survival instant): blocks per tick per crane. Spread over ticks so
+  # large builds never freeze the server; survival instant still checks and consumes materials for each block.
+  instant-blocks-per-tick: 2000
+  # Blocks placed per tick across ALL cranes on the server.
+  global-blocks-per-tick: 4000
+  # Where cranes may build when a claim plugin (GriefPrevention) is installed:
+  #   own-claims      only inside claims the crane's owner owns
+  #   trusted-claims  only inside claims where the owner has build trust (their own included)
+  #   anywhere        anywhere the owner may place blocks (other players' claims stay protected)
+  # Every block of the build must be inside. Owners with survivalmatica.print.outside-claims (in the admin
+  # bundle) are not limited. Without a claim plugin, cranes build anywhere the owner may place blocks.
+  build-in: own-claims
+  # Always on, not configurable: cranes only remove a block to put the schematic's block there (ground under
+  # an inset floor, or anything in the way for owners with survivalmatica.print.replace, who also get spots
+  # the schematic leaves empty cleared), never remove
+  # containers, never place a solid block inside a player or mob (no anti-cheat setbacks, nobody gets
+  # trapped), never load chunks, and place every block as
+  # the owner so claims (GriefPrevention, WorldGuard...) and logging plugins (CoreProtect) apply.
+
+# Limits per rank. Everyone gets "default". Give a rank another tier with the permission
+# survivalmatica.tier.<name>, e.g. /lp group vip permission set survivalmatica.tier.vip true
+# A tier only needs the limits it changes; the rest come from "default". Someone with several tiers gets the
+# most generous value of each (the larger number, or the smaller for ticks-per-block and paper-cost). Being
+# op does not grant tiers. Limits that apply to a crane are its owner's.
+tiers:
+  default:
+    # How far a build may reach from its crane, in blocks (16 = 1 chunk). At most 256.
+    reach-sideways: 32
+    reach-up: 96
+    reach-down: 32
+    # Cranes a player may own, and schematics they may store (uploaded or captured).
+    max-cranes: 2
+    max-blueprints: 20
+    # Builds a player may start in any 24 hours (0 = no limit), and the least time between two starts.
+    # A build counts when its schematic is first started; stopping and starting again is free.
+    builds-per-day: 0
+    build-cooldown-minutes: 0
+    # Largest schematic a player may save, upload or build: its width and length (16 = 1 chunk across), its
+    # height, and its width x height x length. At most limits.max-dimension and limits.max-volume.
+    max-blueprint-size: 16
+    max-blueprint-height: 128
+    max-blueprint-volume: 2097152
+    # Least ticks between blocks for the player's animated survival cranes (20 ticks = 1 second); lower is
+    # faster (1 to 1200). The crane carries one block at a time, so far-away blocks take a little longer.
+    ticks-per-block: 6
+    # Containers a crane takes materials from besides its barrel (0 to 64), and how far from the crane they
+    # may be, in blocks (1 to 16).
+    storage-containers: 16
+    storage-range: 8
+    # Ghost blocks the player sees in a build preview: small floating copies of the blocks still to place,
+    # lowest first. Each is a display entity seen only by that player. 0 shows none; at most 10000.
+    ghost-blocks: 1500
+    # Paper used to write a schematic or material list at a drafting table (0 makes it free; at most 64).
+    paper-cost: 1
+  # Example: uncomment and give a rank survivalmatica.tier.vip.
+  # vip:
+  #   reach-sideways: 64
+  #   max-blueprint-size: 48
+  #   max-cranes: 4
+  #   ticks-per-block: 3
+  #   storage-containers: 32
+  #   paper-cost: 0
+
+# Permission bundles: ready-made sets of permissions, so a rank needs one node instead of many. Each bundle
+# becomes the permission survivalmatica.bundle.<name>, e.g.
+#   /lp group default permission set survivalmatica.bundle.member true
+# Edit these or add your own, then run /schematic reload. List nodes without the "survivalmatica." part,
+# and put "-" in front of one to take it away (e.g. "-crane.rotate"). A bundle may include another bundle
+# ("bundle.member") or a limits tier from above ("tier.vip"). The bundles below come back at the next start
+# if deleted; to retire one, empty its list: permissions: []
+bundles:
+  visitor:
+    description: Print schematics from the server library only; no uploads or captures.
+    permissions:
+      - library.use
+      - print
+      - craft.crane
+  member:
+    description: A normal survival player (the same as survivalmatica.player).
+    permissions:
+      - player
+  builder:
+    description: A member whose crane also replaces blocks in the way and clears air.
+    permissions:
+      - bundle.member
+      - print.replace
+  vip:
+    description: A builder who can also print instantly.
+    permissions:
+      - bundle.builder
+      - print.instant
+  moderator:
+    description: A builder who can also manage other players' cranes and the server schematic library.
+    permissions:
+      - bundle.builder
+      - manage.others
+      - library.manage
+
+# Every feature, on (true) or off (false) for everyone. A player can use a feature only when it is on here
+# AND they hold its permission, survivalmatica.<name> (e.g. features.crane.rotate is
+# survivalmatica.crane.rotate). Off here means off for admins too, and its buttons are hidden. To take a
+# feature away from one rank only, leave it on and set its permission to false for that rank.
+features:
+  upload: true              # upload schematics from the client mod
+  capture: true             # the schematic wand and /schematic save
+  library:
+    use: true               # print schematics from the server library
+  print:
+    creative: true          # free instant printing in creative
+    instant: true           # instant printing that still uses materials
+    replace: true           # cranes replace blocks in the way
+    clear-air: true         # cranes clear blocks where the schematic has air
+  crane:
+    storage: true           # Open storage button
+    move: true              # move the build area (sliders, Reset, Surveyor's Rod)
+    rotate: true            # Rotate 90 degrees
+    mirror: true            # Mirror
+    inset-floor: true       # set the floor into the ground
+    mover: true             # the Surveyor's Rod (build area mover)
+    make-fit: true          # Make it fit
+    preview: true           # build area outline and ghost blocks
+    show-reach: true        # Show max reach
+    settings: true          # Crane settings page (sounds and visuals)
+    upgrades: true          # Upgrades page: install upgrades in a crane
+  table:
+    place: true             # place a drafting table
+    write-plan: true        # write a schematic onto paper
+    write-list: true        # write a material list
+    load-crane: true        # load a crane from the table menu
+    delete: true            # delete your own schematics
+  clipboard:
+    check: true             # right-click a crane with a material list
+  give:
+    crane: true             # /schematic crane gives a free crane
+    table: true             # /schematic table gives a free drafting table
+    wand: true              # /schematic wand gives a free schematic wand
+    rod: true               # /schematic rod gives a free Surveyor's Rod
+  craft:
+    crane: true             # the crane crafting recipe
+    table: true             # the drafting table crafting recipe
+    wand: true              # the schematic wand crafting recipe
+    rod: true               # the Surveyor's Rod crafting recipe
+    upgrades: true          # the crane upgrade crafting recipes
+
+crane-effects:
+  # What cranes sound and look like while they build. Each setting is one of:
+  #   player - each crane's owner can turn it off in the crane menu (on until they do)
+  #   on     - always on; the menu has no button for it
+  #   off    - off for every crane; the menu has no button for it
+  # sounds: the winch and creaking, block placing, and the "ready" and "finished" chimes.
+  sounds: player
+  # visuals: the rope and swinging load, placing particles and the "ready" sparkle. With visuals off, blocks
+  # simply appear at the same pace. The crane itself, its flag and the build preview always show.
+  visuals: player
+
+upgrades:
+  # Crane upgrades: items players craft (see recipes.upgrades) and install from a crane's menu (Upgrades).
+  # Each kind has tiers 1 to 5. A crane works under its owner's tier limits plus its upgrades, but never past
+  # the hard caps (reach 256, storage 64 containers within 16 blocks, schematic sides limits.max-dimension).
+  # Upgrades stay in the crane: breaking it gives back a crane item that still has them.
+  # Each list has one number per tier, the total bonus at that tier (not added to the tier before).
+  # enabled: false stops a kind being crafted or installed, and installed tiers of it then do nothing.
+  speed:
+    enabled: true
+    faster-by: [1, 2, 3, 4, 5]          # ticks taken off ticks-per-block (never below 1)
+  build-area:
+    enabled: true
+    sideways: [8, 16, 24, 32, 48]       # added to reach-sideways
+    up: [16, 32, 48, 64, 96]            # added to reach-up
+    down: [8, 16, 24, 32, 48]           # added to reach-down
+  blueprint-size:
+    enabled: true
+    size: [8, 16, 24, 32, 48]           # added to max-blueprint-size (width and length)
+    height: [16, 32, 48, 64, 128]       # added to max-blueprint-height
+  storage:
+    enabled: true
+    containers: [4, 8, 16, 24, 32]      # added to storage-containers
+    range: [1, 2, 4, 6, 8]              # added to storage-range
+  # Ranks may limit which tiers count. Off by default: every installed tier counts. When on, each rank may
+  # use tiers up to its number here; a crane with higher tiers works as if it had that tier. Players get the
+  # best of the ranks they hold; ranks not listed use default (5 if default is not listed). Names are tiers
+  # from the tiers section above.
+  cap-by-rank: false
+  rank-caps:
+    default: 2
+    # vip: 5
+
+recipes:
+  # Crafting recipes for the crane, the drafting table, the schematic wand and the Surveyor's Rod. Crafting
+  # needs survivalmatica.craft.crane, .craft.table, .craft.wand or .craft.rod (all part of
+  # survivalmatica.player). Placing, capturing and moving the build area still follow every other
+  # rule: max-cranes, claims and build checks. The shape is up to 3 rows of up to 3 letters, all the same
+  # length; a space is an empty slot. Each letter is an item id (minecraft:paper) or an item tag
+  # (#minecraft:logs). Players see a recipe in their recipe book once they pick up one of its ingredients.
+  crane:
+    enabled: true
+    shape:
+      - "LIL"
+      - "CBC"
+      - "IDI"
+    ingredients:
+      L: "#minecraft:logs"
+      C: minecraft:iron_chain
+      B: minecraft:barrel
+      I: minecraft:iron_block
+      D: minecraft:diamond
+  drafting-table:
+    enabled: true
+    shape:
+      - "PPP"
+      - "STS"
+    ingredients:
+      P: minecraft:paper
+      S: minecraft:spruce_slab
+      T: minecraft:cartography_table
+  wand:
+    # The wand looks like capture.wand-material; this only sets how it is crafted.
+    enabled: true
+    shape:
+      - " PA"
+      - " SP"
+      - "S  "
+    ingredients:
+      A: minecraft:amethyst_shard
+      P: minecraft:paper
+      S: minecraft:stick
+  surveyors-rod:
+    # Crafted unlinked; right-click a crane with it to link it.
+    enabled: true
+    shape:
+      - "  C"
+      - " B "
+      - "B  "
+    ingredients:
+      C: minecraft:compass
+      B: minecraft:breeze_rod
+  upgrades:
+    # Crane upgrades, crafted from the tier below: tier-2 needs a tier-1 upgrade of the same kind in the
+    # middle, and so on. blueprintprinter:previous-tier stands for that upgrade. Crafting needs
+    # survivalmatica.craft.upgrades (part of survivalmatica.player).
+    speed:
+      tier-1:
+        enabled: true
+        shape:
+          - "MKM"
+          - "KXK"
+          - "MKM"
+        ingredients:
+          M: minecraft:copper_ingot
+          K: minecraft:redstone
+          X: minecraft:clock
+      tier-2:
+        enabled: true
+        shape:
+          - "MKM"
+          - "KXK"
+          - "MKM"
+        ingredients:
+          M: minecraft:iron_ingot
+          K: minecraft:redstone
+          X: blueprintprinter:previous-tier
+      tier-3:
+        enabled: true
+        shape:
+          - "MKM"
+          - "KXK"
+          - "MKM"
+        ingredients:
+          M: minecraft:gold_block
+          K: minecraft:redstone
+          X: blueprintprinter:previous-tier
+      tier-4:
+        enabled: true
+        shape:
+          - "MKM"
+          - "KXK"
+          - "MKM"
+        ingredients:
+          M: minecraft:diamond
+          K: minecraft:redstone
+          X: blueprintprinter:previous-tier
+      tier-5:
+        enabled: true
+        shape:
+          - " M "
+          - "KXK"
+          - " M "
+        ingredients:
+          M: minecraft:netherite_ingot
+          K: minecraft:redstone
+          X: blueprintprinter:previous-tier
+    build-area:
+      tier-1:
+        enabled: true
+        shape:
+          - "MKM"
+          - "KXK"
+          - "MKM"
+        ingredients:
+          M: minecraft:copper_ingot
+          K: minecraft:iron_chain
+          X: minecraft:spyglass
+      tier-2:
+        enabled: true
+        shape:
+          - "MKM"
+          - "KXK"
+          - "MKM"
+        ingredients:
+          M: minecraft:iron_ingot
+          K: minecraft:iron_chain
+          X: blueprintprinter:previous-tier
+      tier-3:
+        enabled: true
+        shape:
+          - "MKM"
+          - "KXK"
+          - "MKM"
+        ingredients:
+          M: minecraft:gold_block
+          K: minecraft:iron_chain
+          X: blueprintprinter:previous-tier
+      tier-4:
+        enabled: true
+        shape:
+          - "MKM"
+          - "KXK"
+          - "MKM"
+        ingredients:
+          M: minecraft:diamond
+          K: minecraft:iron_chain
+          X: blueprintprinter:previous-tier
+      tier-5:
+        enabled: true
+        shape:
+          - " M "
+          - "KXK"
+          - " M "
+        ingredients:
+          M: minecraft:netherite_ingot
+          K: minecraft:iron_chain
+          X: blueprintprinter:previous-tier
+    blueprint-size:
+      tier-1:
+        enabled: true
+        shape:
+          - "MKM"
+          - "KXK"
+          - "MKM"
+        ingredients:
+          M: minecraft:copper_ingot
+          K: minecraft:paper
+          X: minecraft:map
+      tier-2:
+        enabled: true
+        shape:
+          - "MKM"
+          - "KXK"
+          - "MKM"
+        ingredients:
+          M: minecraft:iron_ingot
+          K: minecraft:paper
+          X: blueprintprinter:previous-tier
+      tier-3:
+        enabled: true
+        shape:
+          - "MKM"
+          - "KXK"
+          - "MKM"
+        ingredients:
+          M: minecraft:gold_block
+          K: minecraft:paper
+          X: blueprintprinter:previous-tier
+      tier-4:
+        enabled: true
+        shape:
+          - "MKM"
+          - "KXK"
+          - "MKM"
+        ingredients:
+          M: minecraft:diamond
+          K: minecraft:paper
+          X: blueprintprinter:previous-tier
+      tier-5:
+        enabled: true
+        shape:
+          - " M "
+          - "KXK"
+          - " M "
+        ingredients:
+          M: minecraft:netherite_ingot
+          K: minecraft:paper
+          X: blueprintprinter:previous-tier
+    storage:
+      tier-1:
+        enabled: true
+        shape:
+          - "MKM"
+          - "KXK"
+          - "MKM"
+        ingredients:
+          M: minecraft:copper_ingot
+          K: minecraft:chest
+          X: minecraft:barrel
+      tier-2:
+        enabled: true
+        shape:
+          - "MKM"
+          - "KXK"
+          - "MKM"
+        ingredients:
+          M: minecraft:iron_ingot
+          K: minecraft:chest
+          X: blueprintprinter:previous-tier
+      tier-3:
+        enabled: true
+        shape:
+          - "MKM"
+          - "KXK"
+          - "MKM"
+        ingredients:
+          M: minecraft:gold_block
+          K: minecraft:chest
+          X: blueprintprinter:previous-tier
+      tier-4:
+        enabled: true
+        shape:
+          - "MKM"
+          - "KXK"
+          - "MKM"
+        ingredients:
+          M: minecraft:diamond
+          K: minecraft:chest
+          X: blueprintprinter:previous-tier
+      tier-5:
+        enabled: true
+        shape:
+          - " M "
+          - "KXK"
+          - " M "
+        ingredients:
+          M: minecraft:netherite_ingot
+          K: minecraft:chest
+          X: blueprintprinter:previous-tier
+
+library:
+  # Admin-provided schematics that every player with survivalmatica.library.use can print.
+  # Drop .bpr, .litematic (Litematica) or .schem (WorldEdit/Sponge) files into this folder inside
+  # plugins/Survivalmatica/ and run /schematic reload. Must be a plain folder name.
+  folder: library
+
+capture:
+  # Item used as the schematic wand. The wand is identified by a hidden data tag, not by its material,
+  # so it never clashes with GriefPrevention (golden shovel, stick), WorldEdit (wooden axe) or
+  # Litematica (stick).
+  wand-material: minecraft:blaze_rod
+  # Only allow capturing areas where the player could build. Stops copying other players' claimed builds.
+  require-build-access: true
+  # Block-entity contents (chests, signs, books) are never captured.
+
+# Blocks that may never be printed, in addition to the built-in deny-list.
+denied-blocks: []
