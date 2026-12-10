@@ -12,7 +12,7 @@ A schematic is a saved copy of a build. There are three ways to get one.
   float above a roof or beside a wall. While you sneak, a yellow outline shows which block you will mark.
 - While you hold the wand, the marked area is drawn as a blue box only you can see.
 
-![The wand's marked area](../images/wand-selection.png)
+![The wand's marked area](../images/wand-selection.jpg)
 
 Then save it, either with a command or at a [drafting table](drafting-table.md#save-new-schematic):
 

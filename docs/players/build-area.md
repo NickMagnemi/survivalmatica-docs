@@ -3,7 +3,7 @@
 The build area is where a crane will build its schematic. Choose **Build area »** in the crane menu to move,
 turn and preview it.
 
-![The Build area page](../images/menu-build-area.png)
+![The Build area page](../images/menu-build-area.jpg)
 
 ## Seeing where it goes
 
@@ -11,7 +11,7 @@ After you load or move a schematic, a **green outline** shows the build area for
 **ghost blocks** (small floating copies of each block still to place) show what the finished build will look
 like. Only you see them. **Show build area** brings the preview back, and **Hide preview** takes it away.
 
-![The build preview with ghost blocks](../images/build-preview.png)
+![The build preview with ghost blocks](../images/build-preview.jpg)
 
 **Show max reach** draws an orange fence around how far your crane can build, for 30 seconds.
 
@@ -20,7 +20,7 @@ like. Only you see them. **Show build area** brings the preview back, and **Hide
 **Move with sliders »** opens a page with three sliders: right and left, up and down, and forward and back, as
 seen from behind the crane. Choose **Apply** to move the area; you stay on the page to adjust again.
 
-![The sliders page](../images/menu-sliders.png)
+![The sliders page](../images/menu-sliders.jpg)
 
 Every part of a build must stay within your crane's reach. By default that is 32 blocks to each side, 96
 above the crane's base and 32 below. A [Build area upgrade](upgrades.md) adds more. **Reset** puts the area

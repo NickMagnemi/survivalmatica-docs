@@ -12,7 +12,7 @@ placed. Admins with `survivalmatica.admin.builds` can list them, teleport to the
 
 Both list newest first, with clickable **Teleport** and **Remove** buttons. Both work from the console.
 
-![The builds list](../images/admin-builds.png)
+![The builds list](../images/admin-builds.jpg)
 
 `/schematic admin here` tells you which build placed the block you are looking at.
 `/schematic admin tp build <id>` and `/schematic admin tp crane <id>` take you next to it.

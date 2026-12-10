@@ -7,7 +7,7 @@ build with the schematic wand, write it onto paper at a drafting table, load it 
 crane's chests with materials. The crane then builds it block by block, lowering each block into place on a
 rope.
 
-![A crane building a house](images/hero-crane-building.png)
+![A crane building a house](images/hero-crane-building.jpg)
 
 - **Fair in survival.** Every block comes out of the crane's chests. Nothing is free unless an admin allows
   creative printing.

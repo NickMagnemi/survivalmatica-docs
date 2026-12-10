@@ -3,7 +3,7 @@
 Upgrades make one crane faster, give it more reach, let it build bigger schematics, or let it use more
 chests. Install them from the crane menu with **Upgrades »**.
 
-![The Upgrades page](../images/menu-upgrades.png)
+![The Upgrades page](../images/menu-upgrades.jpg)
 
 ## The four upgrades
 
@@ -36,7 +36,7 @@ Each tier is crafted from the tier below, so you work your way up. See
 - **On the crane.** Four small plaques on the back of the tower show each upgrade's tier: copper, iron, gold,
   diamond, netherite.
 
-![Upgrade plaques on a crane](../images/crane-plaques.png)
+![Upgrade plaques on a crane](../images/crane-plaques.jpg)
 
 Some servers cap which tiers count for each rank. A crane above the cap works as if it had the capped tier,
 and its Upgrades page marks those tiers with ◆.

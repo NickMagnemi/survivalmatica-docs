@@ -4,7 +4,7 @@ The crane is a barrel with a medieval treadwheel crane drawn above it: a braced 
 deck with stone ballast, a treadwheel, an angled boom with a pulley, and a rope with a hook and pallet. Every
 player sees it, with no mod or resource pack.
 
-![A Schematic Crane](../images/crane.png)
+![A Schematic Crane](../images/crane.jpg)
 
 ## Placing a crane
 
@@ -18,7 +18,7 @@ The crane keeps a 2-block buffer around itself and its 5-block tower, so it neve
 
 Right-click your crane to open its menu.
 
-![The crane menu](../images/menu-crane.png)
+![The crane menu](../images/menu-crane.jpg)
 
 | Button | What it does |
 |---|---|

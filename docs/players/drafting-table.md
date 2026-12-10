@@ -3,9 +3,9 @@
 The drafting table is where you manage your schematics: write them onto paper for a crane, make material
 lists, and save new ones. [Craft one](crafting.md#drafting-table) and right-click it to open its menu.
 
-![The drafting table](../images/drafting-table.png)
+![The drafting table](../images/drafting-table.jpg)
 
-![The drafting table menu](../images/menu-drafting-table.png)
+![The drafting table menu](../images/menu-drafting-table.jpg)
 
 ## My schematics
 

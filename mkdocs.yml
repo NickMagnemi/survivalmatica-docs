@@ -1,5 +1,7 @@
 site_name: Survivalmatica
 site_description: Build schematics in survival with a crane. The wiki for the Survivalmatica Paper plugin.
+site_url: https://nickmagnemi.github.io/survivalmatica-docs/
+repo_url: https://github.com/NickMagnemi/survivalmatica-docs
 repo_name: survivalmatica-docs
 edit_uri: ""
 
